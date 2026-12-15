@@ -4,6 +4,7 @@ namespace SloukaPetr\RidimTo\Fakes;
 
 use Psr\Http\Message\StreamInterface;
 use SloukaPetr\RidimTo\Data\Invoice;
+use SloukaPetr\RidimTo\Data\InvoiceLine;
 use SloukaPetr\RidimTo\Data\InvoiceRequest;
 use SloukaPetr\RidimTo\Data\PendingApproval;
 use SloukaPetr\RidimTo\Exceptions\RidimToException;
@@ -44,6 +45,7 @@ final class RidimToFake
             'external_id' => $invoice->externalId,
             'idempotency' => $idempotencyKey,
             'kind' => $invoice->kind,
+            'vat_rates' => array_map(static fn (InvoiceLine $line): int => $line->vatRate, $invoice->lines),
         ]];
 
         if ($this->nextCreate instanceof RidimToException) {
