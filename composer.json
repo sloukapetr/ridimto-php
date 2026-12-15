@@ -1,0 +1,54 @@
+{
+    "name": "sloukapetr/ridimto-php",
+    "description": "Klient fakturačního API ŘídímTo: výzva k platbě, faktura, PDF, vratka a webhook.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["ridimto", "invoices", "payments", "laravel"],
+    "homepage": "https://github.com/sloukapetr/ridimto-php",
+    "require": {
+        "php": "^8.3",
+        "php-http/discovery": "^1.20",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0"
+    },
+    "require-dev": {
+        "nyholm/psr7": "^1.8",
+        "pestphp/pest": "^3.8",
+        "php-http/mock-client": "^1.6"
+    },
+    "suggest": {
+        "illuminate/support": "Fasáda RidimTo, middleware webhooku a událost v Laravelu."
+    },
+    "autoload": {
+        "psr-4": {
+            "SloukaPetr\\RidimTo\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SloukaPetr\\RidimTo\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SloukaPetr\\RidimTo\\RidimToServiceProvider"
+            ],
+            "aliases": {
+                "RidimTo": "SloukaPetr\\RidimTo\\RidimTo"
+            }
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
