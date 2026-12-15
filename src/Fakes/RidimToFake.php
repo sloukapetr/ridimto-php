@@ -17,6 +17,8 @@ final class RidimToFake
 
     public ?Invoice $nextInvoice = null;
 
+    public Invoice|RidimToException|null $nextRefund = null;
+
     public function __construct()
     {
         $this->nextCreate = new Invoice(
@@ -74,7 +76,11 @@ final class RidimToFake
             'idempotency' => $idempotencyKey,
         ]];
 
-        return $this->invoice($id, 'refunded');
+        if ($this->nextRefund instanceof RidimToException) {
+            throw $this->nextRefund;
+        }
+
+        return $this->nextRefund instanceof Invoice ? $this->nextRefund : $this->invoice($id, 'refunded');
     }
 
     public function downloadPdf(string $id): StreamInterface
