@@ -3,6 +3,7 @@
 namespace SloukaPetr\RidimTo\Fakes;
 
 use Psr\Http\Message\StreamInterface;
+use SloukaPetr\RidimTo\Data\Connection;
 use SloukaPetr\RidimTo\Data\Invoice;
 use SloukaPetr\RidimTo\Data\InvoiceLine;
 use SloukaPetr\RidimTo\Data\InvoiceRequest;
@@ -92,14 +93,13 @@ final class RidimToFake
         return \Http\Discovery\Psr17FactoryDiscovery::findStreamFactory()->createStream('%PDF-1.4');
     }
 
-    /**
-     * @return array<string, mixed>|null
-     */
-    public function getConnection(): ?array
+    public ?Connection $connection = null;
+
+    public function getConnection(): ?Connection
     {
         $this->calls[] = ['method' => 'getConnection', 'arguments' => []];
 
-        return null;
+        return $this->connection;
     }
 
     /**

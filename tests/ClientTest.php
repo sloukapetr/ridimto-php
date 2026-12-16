@@ -85,6 +85,31 @@ it('returns null when the connection endpoint is missing', function (): void {
     expect(clientResponding(new Response(404, [], '{"title":"Nenalezeno","status":404,"code":"not_found","type":"about:blank"}'))->getConnection())->toBeNull();
 });
 
+it('reads the business unit from the connection endpoint', function (): void {
+    $connection = clientResponding(new Response(200, [], json_encode([
+        'name' => 'IT-Elektro s.r.o.',
+        'company_number' => '12345678',
+        'vat_number' => 'CZ12345678',
+        'vat_payer' => true,
+        'vat_rate' => 21,
+        'street' => 'Ulice 1',
+        'city' => 'Brno',
+        'postal_code' => '602 00',
+        'country' => 'CZ',
+        'email' => 'info@it-elektro.cz',
+        'phone' => '+420735865471',
+        'registry_entry' => 'C 12345 vedená u Krajského soudu v Brně',
+    ], JSON_THROW_ON_ERROR)))->getConnection();
+
+    expect($connection)->not->toBeNull()
+        ->and($connection->name)->toBe('IT-Elektro s.r.o.')
+        ->and($connection->companyNumber)->toBe('12345678')
+        ->and($connection->vatNumber)->toBe('CZ12345678')
+        ->and($connection->vatPayer)->toBeTrue()
+        ->and($connection->vatRate)->toBe(21)
+        ->and($connection->registryEntry)->toBe('C 12345 vedená u Krajského soudu v Brně');
+});
+
 it('downloads a pdf stream', function (): void {
     expect((string) clientResponding(new Response(200, [], '%PDF-1.4'))->downloadPdf('01ARZ3NDEKTSV4RRFFQ69G5FAV'))->toBe('%PDF-1.4');
 });

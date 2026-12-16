@@ -8,6 +8,7 @@ use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\StreamInterface;
+use SloukaPetr\RidimTo\Data\Connection;
 use SloukaPetr\RidimTo\Data\Invoice;
 use SloukaPetr\RidimTo\Data\InvoiceRequest;
 use SloukaPetr\RidimTo\Data\PendingApproval;
@@ -63,10 +64,7 @@ final class RidimToClient
         return $response->getBody();
     }
 
-    /**
-     * @return array<string, mixed>|null
-     */
-    public function getConnection(): ?array
+    public function getConnection(): ?Connection
     {
         try {
             $payload = $this->json($this->send('GET', '/connection', null, null));
@@ -74,7 +72,7 @@ final class RidimToClient
             return null;
         }
 
-        return $payload;
+        return Connection::fromArray($payload);
     }
 
     /**
